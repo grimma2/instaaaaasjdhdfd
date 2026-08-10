@@ -13,6 +13,7 @@ def main_keyboard() -> ReplyKeyboardMarkup:
     return ReplyKeyboardMarkup(
         keyboard=[
             [KeyboardButton(text="⚙️ Настроить API"), KeyboardButton(text="📊 Статус")],
+            [KeyboardButton(text="👤 Username"), KeyboardButton(text="🔑 Access Token")],
             [KeyboardButton(text="📋 Задания"), KeyboardButton(text="➕ Новое задание")],
             [KeyboardButton(text="✏️ Подпись"), KeyboardButton(text="❓ Помощь")],
             [KeyboardButton(text="🗑 Сбросить настройки")],

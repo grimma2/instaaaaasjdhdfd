@@ -207,6 +207,30 @@ class UserStore:
                 (caption, telegram_id),
             )
 
+    def set_username(self, telegram_id: int, ig_username: str) -> bool:
+        with self._connect() as conn:
+            cur = conn.execute(
+                """
+                UPDATE users
+                SET ig_username = ?, updated_at = CURRENT_TIMESTAMP
+                WHERE telegram_id = ?
+                """,
+                (ig_username, telegram_id),
+            )
+            return cur.rowcount > 0
+
+    def set_access_token(self, telegram_id: int, access_token: str) -> bool:
+        with self._connect() as conn:
+            cur = conn.execute(
+                """
+                UPDATE users
+                SET access_token = ?, updated_at = CURRENT_TIMESTAMP
+                WHERE telegram_id = ?
+                """,
+                (access_token, telegram_id),
+            )
+            return cur.rowcount > 0
+
     def delete(self, telegram_id: int) -> bool:
         with self._connect() as conn:
             conn.execute("DELETE FROM jobs WHERE telegram_id = ?", (telegram_id,))

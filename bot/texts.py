@@ -13,7 +13,9 @@ HELP_TEXT = """
 
 <b>Команды</b>
 /start — меню
-/setup — IG User ID, FB Page ID, Access Token
+/setup — IG User ID, FB Page ID, username, Access Token
+/username — изменить Instagram username
+/token — обновить Access Token
 /status — настройки API
 /jobs — список заданий
 /newjob — создать задание (видео + лимит)
