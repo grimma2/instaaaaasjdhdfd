@@ -1,0 +1,14 @@
+services:
+  bot:
+    build: .
+    container_name: insta-reels-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATA_DIR: /app/data
+    volumes:
+      - bot_data:/app/data
+
+volumes:
+  bot_data:
